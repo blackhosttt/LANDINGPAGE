@@ -1,20 +1,312 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin OSMANJO</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><style>
-:root{--bg:#f4f7f5;--card:#fff;--ink:#17251e;--muted:#708078;--green:#16784b;--line:#e3ebe6;--soft:#eaf5ee;--red:#b42318}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 16px 50px #183c2810}.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}.mark{width:42px;height:42px;background:var(--green);color:#fff;border-radius:13px;display:grid;place-items:center;font-weight:900}.muted{color:var(--muted)}label{display:block;font-weight:650;margin:14px 0 6px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;color:var(--ink);outline-color:var(--green)}textarea{min-height:420px;font:13px/1.55 ui-monospace,monospace;resize:vertical}.btn{border:0;background:var(--green);color:#fff;padding:11px 16px;border-radius:10px;font-weight:700}.btn.secondary{background:var(--soft);color:var(--green)}.btn.danger{background:#fff0ef;color:var(--red)}.btn:disabled{opacity:.5;cursor:not-allowed}.shell{display:grid;grid-template-columns:250px 1fr;min-height:100vh}.side{background:#10291d;color:#eaf6ee;padding:24px 16px;display:flex;flex-direction:column;gap:20px}.side .logo{padding:0 8px}.side .mark{background:#1f9b61}.nav{display:grid;gap:6px}.nav button{border:0;background:transparent;color:#c6d6cd;text-align:left;padding:11px 12px;border-radius:10px}.nav button.active,.nav button:hover{background:#ffffff16;color:white}.side-foot{margin-top:auto;color:#a8bdb0;font-size:12px}.main{padding:28px;min-width:0}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:24px}.top h1{margin:0;font-size:25px}.pill{background:var(--soft);color:var(--green);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-bottom:18px}.stat,.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}.stat strong{display:block;font-size:25px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:16px}.panel h2{font-size:16px;margin:0 0 8px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:14px 0}.toolbar select{max-width:250px}.help{background:#f1f7f3;border-radius:12px;padding:13px;color:#50645a;font-size:13px}.status{font-size:13px;color:var(--muted);min-height:22px}.upload{border:1px dashed #a9c9b5;padding:14px;border-radius:12px}.upload input{padding:8px}.footnote{font-size:12px;color:var(--muted);margin-top:20px}.mobile-menu{display:none}@media(max-width:900px){.shell{grid-template-columns:1fr}.side{padding:14px;gap:10px}.side .logo{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.side-foot{display:none}.main{padding:17px}.workspace{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:520px){.stats{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}textarea{min-height:360px}}
-</style></head><body>
-<div id="loginView" class="login-wrap"><form id="loginForm" class="login"><div class="logo"><div class="mark">O</div><div>OSMANJO ADMIN<div class="muted" style="font-size:12px;font-weight:500">Panel pengelolaan website</div></div></div><h2 style="margin:28px 0 4px">Masuk ke dashboard</h2><p class="muted">Gunakan akun admin yang sudah didaftarkan.</p><label>Email admin</label><input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"><label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password"><button class="btn" style="width:100%;margin-top:20px">Login</button><p id="loginStatus" class="status"></p><p class="footnote">Akun admin dibuat melalui Supabase Authentication. Tidak ada fitur pendaftaran publik.</p></form></div>
-<div id="appView" class="shell hidden"><aside class="side"><div class="logo"><div class="mark">O</div><div>OSMANJO ADMIN<div style="font-size:11px;font-weight:500;color:#a8bdb0">2026 / 2027</div></div></div><div class="nav" id="nav"></div><div class="side-foot">OSIS MAN 1 Jombang<br>Content management</div></aside><main class="main"><header class="top"><div><h1 id="pageTitle">Dashboard</h1><div class="muted">Kelola konten website tanpa mengubah HTML.</div></div><div style="display:flex;gap:8px;align-items:center"><span class="pill">● Terhubung</span><button class="btn secondary" id="logoutBtn">Keluar</button></div></header><section id="dashboard"><div class="stats"><div class="stat"><span class="muted">Pengurus inti</span><strong id="nBoard">—</strong></div><div class="stat"><span class="muted">Divisi</span><strong id="nDiv">—</strong></div><div class="stat"><span class="muted">Program kerja</span><strong id="nProker">—</strong></div></div><div class="panel"><h2>Selamat datang di Admin OSMANJO</h2><p class="muted">Pilih bagian di menu untuk mengubah konten website. Perubahan akan langsung tersimpan di Supabase dan dibaca website publik saat dimuat ulang.</p><div class="help"><b>Alur kerja:</b> pilih bagian → edit data JSON → tekan Simpan. Untuk foto, unggah ke Storage lalu salin URL publik ke properti image/photo pada data terkait.</div></div></section><section id="editorView" class="hidden"><div class="workspace"><div class="panel"><h2 id="sectionHeading">Edit konten</h2><p class="muted" id="sectionDescription">Ubah data pada editor. Struktur data harus tetap berupa JSON yang valid.</p><div class="toolbar"><select id="sectionSelect" aria-label="Pilih bagian"></select><button class="btn secondary" id="formatBtn">Rapikan JSON</button><button class="btn" id="saveBtn">Simpan perubahan</button></div><textarea id="jsonEditor" spellcheck="false"></textarea><div class="status" id="saveStatus"></div></div><div class="panel"><h2>Upload foto</h2><p class="muted">Foto akan disimpan di Supabase Storage pada bucket osmanjo-media.</p><div class="upload"><label>Pilih foto</label><input type="file" id="photoFile" accept="image/jpeg,image/png,image/webp"><button class="btn" id="uploadBtn" style="width:100%;margin-top:10px">Upload foto</button></div><label>URL foto hasil upload</label><input id="uploadedUrl" readonly placeholder="URL akan muncul di sini"><button class="btn secondary" id="copyUrl" style="width:100%;margin-top:8px">Salin URL</button><div class="help" style="margin-top:16px"><b>Tips foto</b><br>Gunakan JPG, PNG, atau WebP maksimal 10 MB. Salin URL hasil upload, lalu masukkan ke field image (pengurus/pembina/galeri) atau photo (divisi).</div></div></div><p class="footnote">Jangan menghapus tanda kurung, koma, atau tanda kutip JSON. Jika penyimpanan gagal, periksa pesan status dan konfigurasi RLS.</p></section></main></div>
 <script>
-const $=id=>document.getElementById(id);const sections=[['hero','Beranda','Slogan, deskripsi, dan statistik beranda.'],['profile','Profil','Tentang organisasi, nilai, visi, dan misi.'],['advisor','Pembina','Nama, jabatan, dan foto pembina.'],['board','Pengurus inti','Daftar nama, jabatan, dan foto pengurus inti.'],['divisions','Divisi & anggota','Nama divisi, koordinator, anggota, dan foto tim.'],['prokers','Program kerja','Kategori, nama program, dan deskripsi.'],['events','Agenda & kalender','Tanggal, bulan, nama event, dan deskripsi agenda.'],['gallery','Galeri','Judul, tanggal, dan URL foto dokumentasi.'],['contact','Kontak','Alamat, Instagram, dan WhatsApp.'],['board_photo_link','Link foto pengurus','Tautan foto seluruh pengurus.']];let sb=null,content=null,current='hero';
-function configured(){return window.OSMANJO_SUPABASE_URL&&window.OSMANJO_SUPABASE_ANON_KEY&&!window.OSMANJO_SUPABASE_URL.includes('YOUR-PROJECT')&&!window.OSMANJO_SUPABASE_ANON_KEY.includes('YOUR_SUPABASE')}
-function msg(t,err=false){$('saveStatus').textContent=t;$('saveStatus').style.color=err?'#b42318':''}
-function renderNav(){ $('nav').innerHTML=sections.map(([k,n])=>`<button data-key="${k}" class="${k===current?'active':''}">${n}</button>`).join('');$('nav').querySelectorAll('button').forEach(b=>b.onclick=()=>selectSection(b.dataset.key)); }
-function selectSection(k){current=k;$('dashboard').classList.add('hidden');$('editorView').classList.remove('hidden');$('pageTitle').textContent=sections.find(x=>x[0]===k)[1];$('sectionSelect').value=k;$('sectionHeading').textContent=sections.find(x=>x[0]===k)[1];$('sectionDescription').textContent=sections.find(x=>x[0]===k)[2];$('jsonEditor').value=JSON.stringify(content[k],null,2);msg('');renderNav()}
-function refreshStats(){ $('nBoard').textContent=content.board?.length??0;$('nDiv').textContent=content.divisions?.length??0;$('nProker').textContent=content.prokers?.length??0 }
-async function initApp(){if(!configured()){ $('loginStatus').textContent='Isi URL dan anon key Supabase pada supabase-config.js terlebih dahulu.';return}sb=window.supabase.createClient(window.OSMANJO_SUPABASE_URL,window.OSMANJO_SUPABASE_ANON_KEY);const {data:{session}}=await sb.auth.getSession();if(session)await enterApp()}
-async function enterApp(){const {data:{user}}=await sb.auth.getUser();const {data:admin,error:aerr}=await sb.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(aerr||!admin){await sb.auth.signOut();$('loginStatus').textContent='Akun ini belum diberi hak admin. Tambahkan User UID ke tabel admin_users.';return}const {data,error}=await sb.from('site_content').select('content').eq('id','00000000-0000-0000-0000-000000000001').single();if(error){$('loginStatus').textContent='Gagal membaca konten: '+error.message;return}content=data.content;$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('sectionSelect').innerHTML=sections.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('sectionSelect').onchange=e=>selectSection(e.target.value);renderNav();refreshStats();}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginStatus').textContent='Memeriksa akun…';if(!configured()){ $('loginStatus').textContent='Konfigurasikan Supabase terlebih dahulu.';return}sb=window.supabase.createClient(window.OSMANJO_SUPABASE_URL,window.OSMANJO_SUPABASE_ANON_KEY);const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginStatus').textContent=error.message;return}await enterApp()});
-$('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};$('formatBtn').onclick=()=>{try{$('jsonEditor').value=JSON.stringify(JSON.parse($('jsonEditor').value),null,2);msg('JSON berhasil dirapikan.')}catch(e){msg('JSON tidak valid: '+e.message,true)}};
-$('saveBtn').onclick=async()=>{try{const value=JSON.parse($('jsonEditor').value);const next={...content,[current]:value};const {data:{user}}=await sb.auth.getUser();const {error}=await sb.from('site_content').update({content:next,updated_at:new Date().toISOString(),updated_by:user.id}).eq('id','00000000-0000-0000-0000-000000000001');if(error)throw error;content=next;refreshStats();msg('Tersimpan. Website publik akan menampilkan perubahan saat dimuat ulang.')}catch(e){msg('Gagal menyimpan: '+e.message,true)}};
-$('uploadBtn').onclick=async()=>{const f=$('photoFile').files[0];if(!f){msg('Pilih foto terlebih dahulu.',true);return}if(f.size>10*1024*1024){msg('Ukuran foto maksimal 10 MB.',true);return}if(!['image/jpeg','image/png','image/webp'].includes(f.type)){msg('Format harus JPG, PNG, atau WebP.',true);return}const ext=f.name.split('.').pop().toLowerCase();const path=Date.now()+'-'+crypto.randomUUID()+'.'+ext;const {error}=await sb.storage.from('osmanjo-media').upload(path,f,{cacheControl:'3600',upsert:false});if(error){msg('Upload gagal: '+error.message,true);return}const {data}=sb.storage.from('osmanjo-media').getPublicUrl(path);$('uploadedUrl').value=data.publicUrl;msg('Foto berhasil diunggah. Salin URL dan masukkan ke data terkait.')};$('copyUrl').onclick=async()=>{if(!$('uploadedUrl').value)return;await navigator.clipboard.writeText($('uploadedUrl').value);msg('URL foto disalin.')};
+const $ = id => document.getElementById(id);
+
+const sections = [
+['hero','Beranda','Slogan, deskripsi, dan statistik beranda.'],
+['profile','Profil','Tentang organisasi, nilai, visi, dan misi.'],
+['advisor','Pembina','Nama, jabatan, dan foto pembina.'],
+['board','Pengurus inti','Daftar nama, jabatan, dan foto pengurus inti.'],
+['divisions','Divisi & anggota','Nama divisi, koordinator, anggota, dan foto tim.'],
+['prokers','Program kerja','Kategori, nama program, dan deskripsi.'],
+['events','Agenda & kalender','Tanggal, bulan, nama event, dan deskripsi agenda.'],
+['gallery','Galeri','Judul, tanggal, dan URL foto dokumentasi.'],
+['contact','Kontak','Alamat, Instagram, dan WhatsApp.'],
+['board_photo_link','Link foto pengurus','Tautan foto seluruh pengurus.']
+];
+
+let sb = null;
+let content = null;
+let current = 'hero';
+
+function configured(){
+  return window.OSMANJO_SUPABASE_URL &&
+         window.OSMANJO_SUPABASE_ANON_KEY &&
+         !window.OSMANJO_SUPABASE_URL.includes('YOUR-PROJECT') &&
+         !window.OSMANJO_SUPABASE_ANON_KEY.includes('YOUR_SUPABASE');
+}
+
+function statusLogin(message, error = false){
+  $('loginStatus').textContent = message;
+  $('loginStatus').style.color = error ? '#b42318' : '';
+}
+
+function msg(message, error = false){
+  $('saveStatus').textContent = message;
+  $('saveStatus').style.color = error ? '#b42318' : '';
+}
+
+function renderNav(){
+  $('nav').innerHTML = sections.map(([key,name]) =>
+    `<button data-key="${key}" class="${key === current ? 'active' : ''}">${name}</button>`
+  ).join('');
+
+  $('nav').querySelectorAll('button').forEach(button => {
+    button.onclick = () => selectSection(button.dataset.key);
+  });
+}
+
+function selectSection(key){
+  current = key;
+
+  $('dashboard').classList.add('hidden');
+  $('editorView').classList.remove('hidden');
+
+  const section = sections.find(item => item[0] === key);
+
+  $('pageTitle').textContent = section[1];
+  $('sectionSelect').value = key;
+  $('sectionHeading').textContent = section[1];
+  $('sectionDescription').textContent = section[2];
+
+  $('jsonEditor').value = JSON.stringify(content[key], null, 2);
+
+  msg('');
+  renderNav();
+}
+
+function refreshStats(){
+  $('nBoard').textContent = content.board?.length ?? 0;
+  $('nDiv').textContent = content.divisions?.length ?? 0;
+  $('nProker').textContent = content.prokers?.length ?? 0;
+}
+
+function createClient(){
+  if(!configured()){
+    throw new Error('Konfigurasi Supabase belum benar. Periksa supabase-config.js.');
+  }
+
+  if(!window.supabase){
+    throw new Error('Library Supabase gagal dimuat. Periksa koneksi internet.');
+  }
+
+  sb = window.supabase.createClient(
+    window.OSMANJO_SUPABASE_URL,
+    window.OSMANJO_SUPABASE_ANON_KEY
+  );
+}
+
+async function enterApp(){
+  try {
+    const {data: {user}, error: userError} = await sb.auth.getUser();
+
+    if(userError){
+      statusLogin('Gagal membaca akun login: ' + userError.message, true);
+      return;
+    }
+
+    if(!user){
+      statusLogin('Sesi login tidak ditemukan. Silakan login kembali.', true);
+      return;
+    }
+
+    const {data: admin, error: adminError} = await sb
+      .from('admin_users')
+      .select('user_id')
+      .eq('user_id', user.id)
+      .maybeSingle();
+
+    if(adminError){
+      statusLogin(
+        'ERROR PEMERIKSAAN ADMIN: ' +
+        adminError.message +
+        ' | Kode: ' + adminError.code,
+        true
+      );
+      return;
+    }
+
+    if(!admin){
+      statusLogin(
+        'UID akun login belum ditemukan di admin_users. Periksa akun dan project Supabase.',
+        true
+      );
+      return;
+    }
+
+    const {data, error} = await sb
+      .from('site_content')
+      .select('content')
+      .eq('id','00000000-0000-0000-0000-000000000001')
+      .single();
+
+    if(error){
+      statusLogin('Gagal membaca konten: ' + error.message, true);
+      return;
+    }
+
+    content = data.content;
+
+    $('loginView').classList.add('hidden');
+    $('appView').classList.remove('hidden');
+
+    $('sectionSelect').innerHTML = sections.map(([key,name]) =>
+      `<option value="${key}">${name}</option>`
+    ).join('');
+
+    $('sectionSelect').onchange = event =>
+      selectSection(event.target.value);
+
+    renderNav();
+    refreshStats();
+
+  } catch(error) {
+    statusLogin('Terjadi kesalahan: ' + error.message, true);
+  }
+}
+
+async function initApp(){
+  try {
+    createClient();
+
+    const {data:{session}, error} = await sb.auth.getSession();
+
+    if(error){
+      statusLogin('Gagal memeriksa sesi: ' + error.message, true);
+      return;
+    }
+
+    if(session){
+      await enterApp();
+    }
+
+  } catch(error) {
+    statusLogin(error.message, true);
+  }
+}
+
+$('loginForm').addEventListener('submit', async event => {
+  event.preventDefault();
+
+  statusLogin('Memeriksa akun...');
+
+  try {
+    createClient();
+
+    const {error} = await sb.auth.signInWithPassword({
+      email: $('email').value.trim(),
+      password: $('password').value
+    });
+
+    if(error){
+      statusLogin('Login gagal: ' + error.message, true);
+      return;
+    }
+
+    await enterApp();
+
+  } catch(error) {
+    statusLogin('Kesalahan: ' + error.message, true);
+  }
+});
+
+$('logoutBtn').onclick = async () => {
+  if(sb) await sb.auth.signOut();
+  location.reload();
+};
+
+$('formatBtn').onclick = () => {
+  try {
+    $('jsonEditor').value = JSON.stringify(
+      JSON.parse($('jsonEditor').value),
+      null,
+      2
+    );
+
+    msg('JSON berhasil dirapikan.');
+
+  } catch(error) {
+    msg('JSON tidak valid: ' + error.message, true);
+  }
+};
+
+$('saveBtn').onclick = async () => {
+  try {
+    const value = JSON.parse($('jsonEditor').value);
+    const next = {...content, [current]: value};
+
+    const {data:{user}, error:userError} = await sb.auth.getUser();
+
+    if(userError || !user){
+      throw new Error('Sesi login tidak ditemukan.');
+    }
+
+    const {error} = await sb
+      .from('site_content')
+      .update({
+        content: next,
+        updated_at: new Date().toISOString(),
+        updated_by: user.id
+      })
+      .eq('id','00000000-0000-0000-0000-000000000001');
+
+    if(error) throw error;
+
+    content = next;
+    refreshStats();
+
+    msg('Tersimpan. Website publik akan menampilkan perubahan saat dimuat ulang.');
+
+  } catch(error) {
+    msg('Gagal menyimpan: ' + error.message, true);
+  }
+};
+
+$('uploadBtn').onclick = async () => {
+  try {
+    const file = $('photoFile').files[0];
+
+    if(!file){
+      msg('Pilih foto terlebih dahulu.', true);
+      return;
+    }
+
+    if(file.size > 10 * 1024 * 1024){
+      msg('Ukuran foto maksimal 10 MB.', true);
+      return;
+    }
+
+    if(!['image/jpeg','image/png','image/webp'].includes(file.type)){
+      msg('Format harus JPG, PNG, atau WebP.', true);
+      return;
+    }
+
+    const ext = file.name.split('.').pop().toLowerCase();
+    const path = Date.now() + '-' + crypto.randomUUID() + '.' + ext;
+
+    const {error} = await sb.storage
+      .from('osmanjo-media')
+      .upload(path, file, {
+        cacheControl:'3600',
+        upsert:false
+      });
+
+    if(error) throw error;
+
+    const {data} = sb.storage
+      .from('osmanjo-media')
+      .getPublicUrl(path);
+
+    $('uploadedUrl').value = data.publicUrl;
+
+    msg('Foto berhasil diunggah. Salin URL dan masukkan ke data terkait.');
+
+  } catch(error) {
+    msg('Upload gagal: ' + error.message, true);
+  }
+};
+
+$('copyUrl').onclick = async () => {
+  if(!$('uploadedUrl').value) return;
+
+  try {
+    await navigator.clipboard.writeText($('uploadedUrl').value);
+    msg('URL foto disalin.');
+  } catch(error) {
+    msg('Gagal menyalin URL: ' + error.message, true);
+  }
+};
+
 initApp();
-</script></body></html>
+</script>
+</body>
+</html>
