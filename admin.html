@@ -343,17 +343,42 @@ function renderCalendarPreview() {
  $('sectionDescription').textContent=`Kalender publik: ${m}/${y} · ${days} hari. Tanggal agenda tidak dipindahkan otomatis.`;
 }
 
+
 function renderEditor() {
  $('editor').innerHTML='';
+
+ if(current === 'calendar') {
+  $('sectionDescription').textContent =
+   'Atur bulan, tahun, dan seluruh agenda kegiatan OSIS.';
+
+  renderNode(content.calendar || {month:12,year:2026},
+   ['calendar'],'calendar',$('editor'));
+
+  const heading = make('h3','','Daftar Event');
+  heading.style.marginTop='20px';
+  $('editor').append(heading);
+
+  if(!Array.isArray(content.events)) content.events=[];
+
+  renderNode(content.events,['events'],'events',$('editor'));
+
+  $('calendarPreview').classList.remove('hidden');
+  renderCalendarPreview();
+  return;
+ }
+
  const value=content[current];
+
  if(value===undefined) {
   $('editor').textContent='Bagian ini belum tersedia dalam data website.';
   return;
  }
+
  renderNode(value,[current],current,$('editor'));
- $('calendarPreview').classList.toggle('hidden',current!=='calendar');
- if(current==='calendar')renderCalendarPreview();
+
+ $('calendarPreview').classList.add('hidden');
 }
+
 
 function selectSection(key) {
  current=key;
