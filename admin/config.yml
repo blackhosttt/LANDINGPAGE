@@ -1,0 +1,100 @@
+backend:
+  name: git-gateway
+  branch: main
+  # Login memakai Netlify Identity (email + password); Git Gateway harus diaktifkan di Netlify.
+
+media_folder: "uploads"
+public_folder: "/uploads"
+locale: "id"
+
+collections:
+  - name: "website"
+    label: "Website OSMANJO"
+    files:
+      - name: "site"
+        label: "Konten Website"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - label: "Identitas Website"
+            name: "site"
+            widget: "object"
+            fields:
+              - {label: "Nama website", name: "name", widget: "string"}
+              - {label: "Periode", name: "period", widget: "string"}
+              - {label: "Slogan", name: "tagline", widget: "string"}
+              - {label: "Deskripsi beranda", name: "hero_description", widget: "text"}
+              - {label: "Instagram", name: "instagram", widget: "string"}
+              - {label: "WhatsApp", name: "whatsapp", widget: "string"}
+              - {label: "Alamat", name: "address", widget: "text"}
+          - label: "Profil, Visi dan Misi"
+            name: "profile"
+            widget: "object"
+            fields:
+              - {label: "Judul tentang kami", name: "about_title", widget: "string"}
+              - {label: "Tentang kami", name: "about", widget: "text"}
+              - {label: "Visi", name: "vision", widget: "text"}
+              - label: "Misi"
+                name: "mission"
+                widget: "list"
+                field: {label: "Poin misi", widget: "text"}
+          - label: "Pembina OSIS"
+            name: "advisor"
+            widget: "object"
+            fields:
+              - {label: "Nama pembina", name: "name", widget: "string"}
+              - {label: "Jabatan", name: "role", widget: "string"}
+              - {label: "Foto pembina", name: "photo", widget: "image", required: false}
+          - label: "Statistik"
+            name: "stats"
+            widget: "object"
+            fields:
+              - {label: "Jumlah divisi aktif", name: "divisions", widget: "number", value_type: "int"}
+              - {label: "Jumlah pengurus", name: "members", widget: "number", value_type: "int"}
+              - {label: "Tujuan bersama", name: "goal", widget: "number", value_type: "int"}
+          - label: "Pengurus Inti"
+            name: "board"
+            widget: "list"
+            fields:
+              - {label: "Nama", name: "name", widget: "string"}
+              - {label: "Jabatan", name: "role", widget: "string"}
+              - {label: "Foto", name: "photo", widget: "image", required: false}
+          - label: "Divisi / Sekbid"
+            name: "divisions"
+            widget: "list"
+            fields:
+              - {label: "Nama divisi", name: "name", widget: "string"}
+              - {label: "Koordinator", name: "coordinator", widget: "string"}
+              - label: "Anggota"
+                name: "members"
+                widget: "list"
+                field: {label: "Nama anggota", widget: "string"}
+              - {label: "Foto tim", name: "photo", widget: "image", required: false}
+          - label: "Program Kerja"
+            name: "programs"
+            widget: "list"
+            fields:
+              - {label: "Kategori", name: "category", widget: "string"}
+              - {label: "Nama program", name: "title", widget: "string"}
+              - {label: "Deskripsi", name: "description", widget: "text"}
+          - label: "Agenda"
+            name: "events"
+            widget: "list"
+            fields:
+              - {label: "Tanggal mulai", name: "date", widget: "datetime", time_format: false, date_format: "YYYY-MM-DD"}
+              - {label: "Tanggal selesai", name: "end_date", widget: "datetime", time_format: false, date_format: "YYYY-MM-DD"}
+              - {label: "Nama kegiatan", name: "title", widget: "string"}
+              - {label: "Deskripsi", name: "description", widget: "text"}
+          - label: "Galeri"
+            name: "gallery"
+            widget: "list"
+            fields:
+              - {label: "Judul foto", name: "title", widget: "string"}
+              - {label: "Keterangan / tanggal", name: "date", widget: "string"}
+              - {label: "Foto", name: "image", widget: "image", required: false}
+          - label: "Tampilan Website"
+            name: "appearance"
+            widget: "object"
+            fields:
+              - {label: "Warna utama", name: "primary_color", widget: "color"}
+              - {label: "Warna latar", name: "background_color", widget: "color"}
