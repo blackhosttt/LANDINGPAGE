@@ -1,45 +1,451 @@
+
 <!DOCTYPE html>
-<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Admin OSMANJO — Visual Editor</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin OSMANJO</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="/supabase-config.js"></script>
 <style>
-:root{--bg:#f4f7f5;--card:#fff;--ink:#17251e;--muted:#708078;--green:#16784b;--line:#e3ebe6;--soft:#eaf5ee;--red:#b42318}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.5 Inter,system-ui,Arial}button,input,textarea,select{font:inherit}button{cursor:pointer}.hidden{display:none!important}.login-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.login{width:min(420px,100%);background:#fff;border:1px solid var(--line);border-radius:22px;padding:28px;box-shadow:0 16px 50px #183c2810}.logo{display:flex;align-items:center;gap:12px;font-weight:800;font-size:19px}.mark{width:42px;height:42px;background:var(--green);color:#fff;border-radius:13px;display:grid;place-items:center;font-weight:900}.muted{color:var(--muted)}label{display:block;font-weight:650;margin:10px 0 5px}input,textarea,select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px 11px;background:#fff;color:var(--ink);outline-color:var(--green)}textarea{min-height:84px;resize:vertical}.btn{border:0;background:var(--green);color:#fff;padding:10px 15px;border-radius:10px;font-weight:700}.btn.secondary{background:var(--soft);color:var(--green)}.btn.danger{background:#fff0ef;color:var(--red)}.btn.small{padding:7px 10px;font-size:12px}.shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh}.side{background:#10291d;color:#eaf6ee;padding:22px 15px;display:flex;flex-direction:column;gap:18px}.side .logo{padding:0 7px}.side .mark{background:#1f9b61}.nav{display:grid;gap:5px}.nav button{border:0;background:transparent;color:#c6d6cd;text-align:left;padding:10px 12px;border-radius:10px}.nav button.active,.nav button:hover{background:#ffffff18;color:#fff}.side-foot{margin-top:auto;color:#a8bdb0;font-size:12px}.main{padding:26px;min-width:0;max-width:1400px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:22px}.top h1{margin:0;font-size:25px}.pill{background:var(--soft);color:var(--green);padding:5px 10px;border-radius:99px;font-size:12px;font-weight:700}.panel,.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-bottom:16px}.stat strong{display:block;font-size:25px}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 285px;gap:15px}.editor-panel h2{margin:0 0 5px;font-size:17px}.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}.toolbar select{max-width:220px}.field-list{display:grid;gap:12px}.field-card{border:1px solid var(--line);border-radius:13px;padding:13px;background:#fff}.field-title{font-weight:750;margin-bottom:8px;display:flex;align-items:center;justify-content:space-between;gap:8px}.field-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{min-width:0}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#53645b;margin-top:0}.array-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}.array-item{border:1px solid #e8eee9;background:#fbfdfb;border-radius:12px;padding:12px;margin:9px 0}.array-item-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}.upload-inline{display:flex;gap:7px;align-items:center;margin-top:7px}.upload-inline input[type=file]{font-size:12px;padding:6px}.help{background:#f1f7f3;border-radius:12px;padding:13px;color:#50645a;font-size:13px}.status{font-size:13px;color:var(--muted);min-height:22px;margin-top:10px}.preview{width:100%;max-height:150px;object-fit:cover;border-radius:9px;margin-top:7px;border:1px solid var(--line)}.footnote{font-size:12px;color:var(--muted);margin-top:18px}.calendar-preview{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:10px}.calendar-preview span{padding:7px 2px;text-align:center;border-radius:7px;background:#f1f6f2;font-size:12px}.calendar-preview .dayname{background:#eaf5ee;color:var(--green);font-weight:800}.mobile-note{display:none}
-@media(max-width:900px){.shell{grid-template-columns:1fr}.side{padding:12px;gap:9px}.side .logo{display:none}.nav{display:flex;overflow:auto}.nav button{white-space:nowrap}.side-foot{display:none}.main{padding:15px}.workspace{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}@media(max-width:540px){.stats{grid-template-columns:1fr 1fr}.top{align-items:flex-start;flex-direction:column}.field-grid{grid-template-columns:1fr}.main{padding:12px}.panel{padding:13px}}
-</style></head><body>
-<div id="loginView" class="login-wrap"><form id="loginForm" class="login"><div class="logo"><div class="mark">O</div><div>OSMANJO ADMIN<div class="muted" style="font-size:12px;font-weight:500">Panel pengelolaan website</div></div></div><h2 style="margin:26px 0 4px">Masuk ke dashboard</h2><p class="muted">Gunakan akun admin yang sudah terdaftar.</p><label>Email admin</label><input id="email" type="email" autocomplete="username" required placeholder="admin@email.com"><label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Password"><button class="btn" style="width:100%;margin-top:18px">Login</button><p id="loginStatus" class="status"></p></form></div>
-<div id="appView" class="shell hidden"><aside class="side"><div class="logo"><div class="mark">O</div><div>OSMANJO ADMIN<div style="font-size:11px;font-weight:500;color:#a8bdb0">2026 / 2027</div></div></div><nav class="nav" id="nav"></nav><div class="side-foot">OSIS MAN 1 Jombang<br>Content management</div></aside><main class="main"><header class="top"><div><h1 id="pageTitle">Dashboard</h1><div class="muted">Edit konten website melalui formulir, tanpa menyentuh kode.</div></div><div style="display:flex;gap:8px;align-items:center"><span class="pill">● Supabase</span><button class="btn secondary" id="logoutBtn">Keluar</button></div></header>
-<section id="dashboard"><div class="stats"><div class="stat"><span class="muted">Pengurus inti</span><strong id="nBoard">—</strong></div><div class="stat"><span class="muted">Divisi</span><strong id="nDiv">—</strong></div><div class="stat"><span class="muted">Program kerja</span><strong id="nProker">—</strong></div></div><div class="panel"><h2>Selamat datang di Admin OSMANJO</h2><p class="muted">Pilih menu di samping untuk mengelola isi website. Foto dapat diunggah langsung dari kolom foto.</p><div class="help"><b>Catatan:</b> Simpan perubahan setelah selesai mengedit. Website publik akan membaca data terbaru saat dimuat ulang.</div></div></section>
-<section id="editorView" class="hidden"><div class="workspace"><div class="panel editor-panel"><h2 id="sectionHeading">Edit konten</h2><p class="muted" id="sectionDescription"></p><div class="toolbar"><select id="sectionSelect" aria-label="Pilih bagian"></select><button class="btn" id="saveBtn">Simpan perubahan</button></div><div id="formFields" class="field-list"></div><div class="status" id="saveStatus" aria-live="polite"></div></div><aside class="panel"><h2 style="margin-top:0">Bantuan editor</h2><div class="help">Isi kolom yang tersedia. Gunakan tombol <b>Tambah</b> untuk menambah anggota, event, program, atau foto. Tombol <b>Hapus</b> menghapus item dari daftar.</div><div id="calendarHelp" class="hidden" style="margin-top:15px"><h3 style="font-size:14px;margin:0 0 5px">Pratinjau kalender</h3><p class="muted" style="font-size:12px">Tanggal dan hari berubah otomatis mengikuti bulan dan tahun.</p><div id="calendarPreview" class="calendar-preview"></div></div><div class="footnote">Format foto: JPG, PNG, WebP. Maksimal 10 MB. Perubahan tersimpan ke Supabase.</div></aside></div></section></main></div>
+:root{--blue:#123d70;--gold:#d6ad55;--bg:#f3f6fb;--text:#172b45}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--text)}
+.hidden{display:none!important}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{background:white;padding:30px;border-radius:18px;width:min(420px,100%);box-shadow:0 10px 35px #17395b18}
+.logo{font-size:24px;font-weight:800;color:var(--blue)}
+input,textarea,select{width:100%;padding:11px;border:1px solid #dce3ed;border-radius:9px;background:white;margin:6px 0 14px}
+textarea{min-height:85px;resize:vertical}
+label{font-size:13px;font-weight:700;display:block}
+button{border:0;border-radius:9px;padding:11px 15px;background:var(--blue);color:white;font-weight:700}
+button.secondary{background:#e9eef5;color:var(--blue)}
+button.danger{background:#b93838}
+button.gold{background:var(--gold);color:#172b45}
+.login button{width:100%}
+#loginStatus{font-size:13px;color:#b93838;margin-top:12px}
+.app{display:grid;grid-template-columns:250px 1fr;min-height:100vh}
+.sidebar{background:#102f53;color:white;padding:22px 14px;display:flex;flex-direction:column;gap:12px}
+.brand{padding:8px 12px 20px;border-bottom:1px solid #ffffff25}
+.brand small{display:block;color:#c4d2e4;margin-top:6px}
+.nav{display:grid;gap:5px;margin-top:12px}
+.nav button{background:transparent;text-align:left;color:#dce8f5;padding:12px;font-weight:500}
+.nav button.active,.nav button:hover{background:#ffffff1c;color:white}
+.sidebar .logout{margin-top:auto;background:#ffffff18}
+main{padding:28px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:25px}
+.top h1{font-size:25px;margin:0}
+.status{font-size:12px;color:#47704d}
+.panel{background:white;border-radius:15px;padding:22px;box-shadow:0 4px 20px #183b5d0a}
+.intro{margin-bottom:20px;color:#65758a;line-height:1.6}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.stat{background:white;padding:20px;border-radius:13px}
+.stat b{font-size:27px;color:var(--blue)}
+.stat span{display:block;color:#6c7c90;font-size:13px;margin-top:6px}
+.editor{display:grid;gap:15px}
+.field-card{border:1px solid #e3e9f0;border-radius:12px;padding:15px;margin:10px 0}
+.field-card h3{font-size:15px;margin:0 0 12px;color:var(--blue)}
+.item{border:1px solid #e4eaf1;padding:13px;border-radius:10px;margin:10px 0;background:#fbfcfe}
+.item-head{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.item-head strong{font-size:13px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.small{font-size:12px;color:#748398}
+.savebar{position:sticky;bottom:10px;background:#ffffffed;padding:12px;border:1px solid #e5eaf0;border-radius:12px;display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}
+.preview{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-top:12px}
+.preview span{background:#edf2f8;border-radius:6px;text-align:center;padding:9px 2px;font-size:12px}
+.preview .dayname{background:var(--blue);color:white;font-weight:bold}
+.upload{font-size:12px}
+@media(max-width:800px){
+.app{grid-template-columns:1fr}
+.sidebar{padding:14px}
+.nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+.sidebar .logout{margin-top:5px}
+main{padding:16px}
+.cards{grid-template-columns:1fr}
+.top h1{font-size:20px}
+}
+</style>
+</head>
+<body>
+
+<section id="loginView" class="login">
+ <div class="login-card">
+  <div class="logo">OSMANJO ADMIN</div>
+  <p>Panel pengelolaan website OSIS MAN 1 Jombang.</p>
+  <form id="loginForm">
+   <label>Email admin</label>
+   <input id="email" type="email" required placeholder="Email admin">
+   <label>Password</label>
+   <input id="password" type="password" required placeholder="Password">
+   <button type="submit">Masuk ke Dashboard</button>
+  </form>
+  <div id="loginStatus"></div>
+ </div>
+</section>
+
+<section id="appView" class="app hidden">
+ <aside class="sidebar">
+  <div class="brand">
+   <div class="logo" style="color:white">OSMANJO</div>
+   <small>ADMIN PANEL · 2026/2027</small>
+  </div>
+  <div class="nav" id="nav">
+   <button class="active" data-key="dashboard">⌂ Beranda</button>
+   <button data-key="hero">▣ Beranda Website</button>
+   <button data-key="profile">▤ Profil & Visi Misi</button>
+   <button data-key="advisor">♙ Pembina OSIS</button>
+   <button data-key="board">♧ Pengurus Inti</button>
+   <button data-key="divisions">☷ Divisi & Anggota</button>
+   <button data-key="prokers">✓ Program Kerja</button>
+   <button data-key="calendar">▦ Kalender Event</button>
+   <button data-key="gallery">▧ Galeri Foto</button>
+   <button data-key="contact">✉ Kontak</button>
+   <button data-key="board_photo_link">▣ Foto Seluruh Pengurus</button>
+  </div>
+  <button class="logout" id="logoutBtn">Keluar</button>
+ </aside>
+
+ <main>
+  <div class="top">
+   <div>
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="small">Pengelolaan konten website OSMANJO</div>
+   </div>
+   <div class="status" id="connectionStatus">● Terhubung</div>
+  </div>
+
+  <section id="dashboardView">
+   <p class="intro">Selamat datang di panel admin OSMANJO. Pilih menu di sebelah kiri untuk mengelola website.</p>
+   <div class="cards">
+    <div class="stat"><b id="countBoard">0</b><span>Pengurus inti</span></div>
+    <div class="stat"><b id="countDivisions">0</b><span>Divisi</span></div>
+    <div class="stat"><b id="countEvents">0</b><span>Agenda event</span></div>
+   </div>
+   <div class="panel" style="margin-top:18px">
+    <h3>Petunjuk</h3>
+    <p class="intro">Pilih menu, ubah kolom yang tersedia, lalu tekan Simpan Perubahan. Perubahan disimpan ke Supabase.</p>
+   </div>
+  </section>
+
+  <section id="editorView" class="hidden">
+   <div class="panel">
+    <p class="intro" id="sectionDescription">Ubah informasi website melalui formulir berikut.</p>
+    <div id="editor" class="editor"></div>
+    <div id="calendarPreview" class="preview hidden"></div>
+   </div>
+   <div class="savebar">
+    <span class="small" id="saveStatus">Perubahan belum disimpan</span>
+    <button class="gold" id="saveBtn">Simpan Perubahan</button>
+   </div>
+  </section>
+ </main>
+</section>
+
 <script>
-const $=id=>document.getElementById(id);
-const sections=[['hero','Beranda','Slogan, deskripsi, dan statistik.'],['profile','Profil','Tentang organisasi, nilai, visi, dan misi.'],['advisor','Pembina OSIS','Nama, jabatan, dan foto pembina.'],['board','Pengurus Inti','Nama, jabatan, dan foto pengurus.'],['divisions','Divisi & Anggota','Koordinator, anggota, dan foto tim setiap divisi.'],['prokers','Program Kerja','Kategori, judul, dan deskripsi program.'],['events','Kalender Event','Tanggal, bulan, nama event, dan deskripsi.'],['calendar','Pengaturan Kalender','Atur bulan dan tahun yang ditampilkan.'],['gallery','Galeri Foto','Judul, tanggal, dan foto dokumentasi.'],['contact','Kontak','Alamat, Instagram, dan WhatsApp.'],['board_photo_link','Foto Seluruh Pengurus','Tautan foto seluruh pengurus.']];
-const monthNames=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
-let sb=null,content=null,current='hero';
-function configured(){return window.OSMANJO_SUPABASE_URL&&window.OSMANJO_SUPABASE_ANON_KEY&&!window.OSMANJO_SUPABASE_URL.includes('YOUR-PROJECT')&&!window.OSMANJO_SUPABASE_ANON_KEY.includes('YOUR_SUPABASE')}
-function msg(t,err=false){$('saveStatus').textContent=t;$('saveStatus').style.color=err?'#b42318':''}
-function titleCase(s){return String(s).replace(/_/g,' ').replace(/([a-z])([A-Z])/g,'$1 $2').replace(/^./,c=>c.toUpperCase())}
-function make(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e}
-function setPath(obj,path,val){let ref=obj;for(let i=0;i<path.length-1;i++)ref=ref[path[i]];ref[path[path.length-1]]=val}
-function getTemplate(key,arr){if(arr.length)return structuredClone(arr[0]);const templates={members:'Nama anggota baru',mission:'Misi baru',stats:{value:'',label:''},values:{title:'',description:''},board:{name:'Nama pengurus',role:'JABATAN',image:''},divisions:{name:'Nama divisi',coordinator:'Nama koordinator',members:[],photo:''},prokers:{category:'KATEGORI',title:'Nama program',description:''},events:{date_label:'01',month:monthNames[(content.calendar?.month||12)-1].toLocaleUpperCase('id'),title:'Nama event',description:''},gallery:{title:'Judul foto',date:'Tanggal',image:''}};return structuredClone(templates[key]??'')}
-function addField(parent,obj,key,path){const value=obj[key],wrap=make('div','field-card');const head=make('div','field-title',titleCase(key));wrap.append(head);
- if(Array.isArray(value)){const arrWrap=make('div','');const ah=make('div','array-head');ah.append(make('span','muted',`${value.length} item`));const add=make('button','btn secondary small','+ Tambah');add.type='button';add.onclick=()=>{value.push(getTemplate(key,value));renderForm()};ah.append(add);wrap.append(ah);value.forEach((item,i)=>{const card=make('div','array-item');const ih=make('div','array-item-head');ih.append(make('b','',`${titleCase(key)} ${i+1}`));const del=make('button','btn danger small','Hapus');del.type='button';del.onclick=()=>{if(confirm('Hapus item ini?')){value.splice(i,1);renderForm()}};ih.append(del);card.append(ih);if(item&&typeof item==='object'&&!Array.isArray(item)){const grid=make('div','field-grid');Object.keys(item).forEach(k=>addField(grid,item,k,path.concat(key,i)));card.append(grid)}else{const f=make('div','field full');const lab=make('label','',`Isi ${i+1}`);const inp=make('textarea');inp.value=item??'';inp.oninput=()=>value[i]=inp.value;f.append(lab,inp);card.append(f)}arrWrap.append(card)});wrap.append(arrWrap);parent.append(wrap);return}
- if(value&&typeof value==='object'){const grid=make('div','field-grid');Object.keys(value).forEach(k=>addField(grid,value,k,path.concat(key)));wrap.append(grid);parent.append(wrap);return}
- const f=make('div','field full');const lab=make('label','',titleCase(key));f.append(lab);let inp;
- if(typeof value==='number'&&key==='month'&&current==='calendar'){inp=make('select');monthNames.forEach((name,i)=>{const op=make('option','',name);op.value=String(i+1);inp.append(op)});inp.value=String(value);inp.onchange=()=>{setPath(content,path.concat(key),Number(inp.value));renderCalendarPreview()}}
- else if(typeof value==='number'){inp=make('input');inp.type='number';if(key==='year'){inp.min='2000';inp.max='2100'}inp.value=value;inp.oninput=()=>{setPath(content,path.concat(key),inp.value===''?0:Number(inp.value));if(current==='calendar')renderCalendarPreview()}}
- else if(/description|vision|address|mission/i.test(key)||String(value||'').length>110){inp=make('textarea');inp.value=value??'';inp.oninput=()=>setPath(content,path.concat(key),inp.value)}
- else{inp=make('input');inp.type='text';inp.value=value??'';inp.oninput=()=>setPath(content,path.concat(key),inp.value)}
- f.append(inp);
- if(/^(image|photo)$/i.test(key)){const row=make('div','upload-inline');const file=make('input');file.type='file';file.accept='image/jpeg,image/png,image/webp';const up=make('button','btn secondary small','Upload foto');up.type='button';up.onclick=async()=>{const fl=file.files?.[0];if(!fl){msg('Pilih foto terlebih dahulu.',true);return}try{up.disabled=true;up.textContent='Mengunggah…';const url=await uploadPhoto(fl);setPath(content,path.concat(key),url);renderForm();msg('Foto berhasil diunggah dan URL terpasang. Tekan Simpan perubahan.')}catch(e){msg('Upload gagal: '+e.message,true)}finally{up.disabled=false;up.textContent='Upload foto'}};row.append(file,up);f.append(row);if(value){const img=make('img','preview');img.src=value;img.alt='Pratinjau foto';img.onerror=()=>img.classList.add('hidden');f.append(img)}}
- wrap.append(f);parent.append(wrap)}
-function renderForm(){const root=$('formFields');root.innerHTML='';const val=content[current];if(current==='board_photo_link'){const card=make('div','field-card');card.append(make('div','field-title','Tautan foto seluruh pengurus'));const lab=make('label','','URL foto');const inp=make('input');inp.type='url';inp.value=val||'';inp.placeholder='https://…';inp.oninput=()=>content[current]=inp.value;card.append(lab,inp);root.append(card);return}if(!val||typeof val!=='object'){root.textContent='Data belum tersedia.';return}Object.keys(val).forEach(k=>addField(root,val,k,[current]));if(current==='calendar'){$('calendarHelp').classList.remove('hidden');renderCalendarPreview()}else $('calendarHelp').classList.add('hidden')}
-function renderCalendarPreview(){const box=$('calendarPreview');if(!box)return;box.innerHTML='';const m=Math.max(1,Math.min(12,Number(content.calendar?.month)||12)),y=Number(content.calendar?.year)||2026;['MIN','SEN','SEL','RAB','KAM','JUM','SAB'].forEach(n=>box.append(make('span','dayname',n)));const first=new Date(y,m-1,1).getDay(),days=new Date(y,m,0).getDate();for(let i=0;i<first;i++)box.append(make('span','',''));for(let d=1;d<=days;d++)box.append(make('span','',String(d)));$('sectionDescription').textContent=`Kalender publik: ${monthNames[m-1]} ${y} · ${days} hari.`}
-function renderNav(){$('nav').innerHTML='';sections.forEach(([k,n])=>{const b=make('button',k===current?'active':'',n);b.type='button';b.onclick=()=>selectSection(k);$('nav').append(b)})}
-function selectSection(k){current=k;$('dashboard').classList.add('hidden');$('editorView').classList.remove('hidden');$('pageTitle').textContent=sections.find(x=>x[0]===k)[1];$('sectionHeading').textContent=sections.find(x=>x[0]===k)[1];$('sectionDescription').textContent=sections.find(x=>x[0]===k)[2];$('sectionSelect').value=k;renderForm();renderNav();msg('')}
-function refreshStats(){$('nBoard').textContent=content.board?.length??0;$('nDiv').textContent=content.divisions?.length??0;$('nProker').textContent=content.prokers?.length??0}
-async function uploadPhoto(file){if(file.size>10*1024*1024)throw Error('Ukuran foto maksimal 10 MB');if(!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error('Format harus JPG, PNG, atau WebP');const ext=file.name.split('.').pop().toLowerCase();const path=Date.now()+'-'+crypto.randomUUID()+'.'+ext;const {error}=await sb.storage.from('osmanjo-media').upload(path,file,{cacheControl:'3600',upsert:false});if(error)throw error;return sb.storage.from('osmanjo-media').getPublicUrl(path).data.publicUrl}
-async function save(){try{const {data:{user}}=await sb.auth.getUser();const {error}=await sb.from('site_content').update({content,updated_at:new Date().toISOString(),updated_by:user.id}).eq('id','00000000-0000-0000-0000-000000000001');if(error)throw error;refreshStats();msg('Berhasil disimpan. Muat ulang website publik untuk melihat perubahan.')}catch(e){msg('Gagal menyimpan: '+e.message,true)}}
-async function enterApp(){const {data:{user}}=await sb.auth.getUser();const {data:admin,error:aerr}=await sb.from('admin_users').select('user_id').eq('user_id',user.id).maybeSingle();if(aerr||!admin){await sb.auth.signOut();$('loginStatus').textContent='Akun ini belum diberi hak admin. Periksa tabel admin_users.';return}const {data,error}=await sb.from('site_content').select('content').eq('id','00000000-0000-0000-0000-000000000001').single();if(error){$('loginStatus').textContent='Gagal membaca konten: '+error.message;return}content=data.content||{};if(!content.calendar)content.calendar={month:12,year:2026};$('loginView').classList.add('hidden');$('appView').classList.remove('hidden');$('sectionSelect').innerHTML=sections.map(([k,n])=>`<option value="${k}">${n}</option>`).join('');$('sectionSelect').onchange=e=>selectSection(e.target.value);refreshStats()}
-$('loginForm').addEventListener('submit',async e=>{e.preventDefault();$('loginStatus').textContent='Memeriksa akun…';if(!configured()){$('loginStatus').textContent='Konfigurasikan Supabase pada supabase-config.js.';return}sb=window.supabase.createClient(window.OSMANJO_SUPABASE_URL,window.OSMANJO_SUPABASE_ANON_KEY);const {error}=await sb.auth.signInWithPassword({email:$('email').value,password:$('password').value});if(error){$('loginStatus').textContent=error.message;return}await enterApp()});
-$('sectionSelect').onchange=e=>selectSection(e.target.value);$('saveBtn').onclick=save;$('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
-async function init(){if(!configured()){$('loginStatus').textContent='Isi URL dan publishable/anon key pada supabase-config.js terlebih dahulu.';return}sb=window.supabase.createClient(window.OSMANJO_SUPABASE_URL,window.OSMANJO_SUPABASE_ANON_KEY);const {data:{session}}=await sb.auth.getSession();if(session)await enterApp()}init();
-</script></body></html>
+(() => {
+'use strict';
+
+const $ = id => document.getElementById(id);
+const CONTENT_ID = '00000000-0000-0000-0000-000000000001';
+const BUCKET = 'osmanjo-media';
+
+if (!window.OSMANJO_SUPABASE_URL || !window.OSMANJO_SUPABASE_ANON_KEY) {
+ $('loginStatus').textContent = 'Konfigurasi Supabase tidak ditemukan. Periksa supabase-config.js.';
+ return;
+}
+
+const sb = window.supabase.createClient(
+ window.OSMANJO_SUPABASE_URL,
+ window.OSMANJO_SUPABASE_ANON_KEY
+);
+
+let content = {};
+let current = 'dashboard';
+let dirty = false;
+
+const titles = {
+ hero:'Beranda Website',
+ profile:'Profil & Visi Misi',
+ advisor:'Pembina OSIS',
+ board:'Pengurus Inti',
+ divisions:'Divisi & Anggota',
+ prokers:'Program Kerja',
+ calendar:'Kalender Event',
+ gallery:'Galeri Foto',
+ contact:'Kontak',
+ board_photo_link:'Foto Seluruh Pengurus'
+};
+
+const descriptions = {
+ hero:'Atur judul utama dan informasi pembuka website.',
+ profile:'Atur profil, nilai organisasi, visi, dan misi.',
+ advisor:'Atur nama, jabatan, dan foto Pembina OSIS.',
+ board:'Atur nama, jabatan, dan foto pengurus inti.',
+ divisions:'Atur nama divisi, koordinator, foto tim, dan anggota.',
+ prokers:'Atur daftar program kerja OSIS.',
+ calendar:'Atur bulan, tahun, dan daftar agenda kegiatan.',
+ gallery:'Atur foto dokumentasi kegiatan.',
+ contact:'Atur alamat dan informasi kontak.',
+ board_photo_link:'Atur tautan foto seluruh pengurus.'
+};
+
+const labels = {
+ badge:'Label pembuka',title:'Judul',description:'Deskripsi',
+ eyebrow:'Judul kecil',values:'Nilai organisasi',
+ vision:'Visi',mission:'Misi',name:'Nama',role:'Jabatan',
+ image:'Foto',photo:'Foto tim',board_photo_link:'Tautan foto',
+ coordinator:'Koordinator',members:'Anggota',category:'Kategori',
+ date_label:'Tanggal',month:'Bulan',events:'Agenda',
+ gallery:'Galeri',address:'Alamat',instagram:'Instagram',
+ whatsapp:'WhatsApp',year:'Tahun',stats:'Statistik',
+ value:'Nilai',label:'Keterangan',date:'Tanggal foto'
+};
+
+function labelName(key) {
+ return labels[key] || key.replaceAll('_',' ').replace(/\b\w/g,c=>c.toUpperCase());
+}
+
+function setStatus(message, error=false) {
+ $('saveStatus').textContent = message;
+ $('saveStatus').style.color = error ? '#b93838' : '#47704d';
+}
+
+function markDirty() {
+ dirty = true;
+ setStatus('Ada perubahan yang belum disimpan');
+}
+
+function setPath(path, value) {
+ let target = content;
+ for (let i=0;i<path.length-1;i++) target=target[path[i]];
+ target[path[path.length-1]]=value;
+ markDirty();
+}
+
+function getPath(path) {
+ let target=content;
+ for(const key of path) target=target?.[key];
+ return target;
+}
+
+function templateFor(key) {
+ const templates = {
+ board:{name:'Nama pengurus',role:'JABATAN',image:''},
+ divisions:{name:'Nama divisi',coordinator:'Nama koordinator',photo:'',members:[]},
+ prokers:{category:'KATEGORI',title:'Nama program kerja',description:''},
+ events:{date_label:'01',month:'JANUARI',title:'Nama kegiatan',description:'Agenda kegiatan · 2027'},
+ gallery:{title:'Judul foto',date:'Tanggal dokumentasi',image:''},
+ mission:'',
+ values:{title:'Nilai organisasi',description:''},
+ stats:{value:'0',label:'Keterangan'}
+ };
+ return structuredClone(templates[key] ?? '');
+}
+
+function make(tag, cls, text) {
+ const el=document.createElement(tag);
+ if(cls)el.className=cls;
+ if(text!==undefined)el.textContent=text;
+ return el;
+}
+
+function renderNode(value,path,key,host,depth=0) {
+ const card=make('div',depth===0?'field-card':'item');
+ const title=make('h3', '', labelName(key));
+ if(Array.isArray(value)) {
+  card.append(title);
+  value.forEach((item,index)=>{
+   const row=make('div','item');
+   const head=make('div','item-head');
+   head.append(make('strong','',labelName(key)+' '+(index+1)));
+   const del=make('button','danger','Hapus');
+   del.type='button';
+   del.onclick=()=>{
+    const arr=getPath(path);
+    arr.splice(index,1);
+    renderEditor();
+    markDirty();
+   };
+   head.append(del);
+   row.append(head);
+   renderNode(item,[...path,index],String(index+1),row,depth+1);
+   card.append(row);
+  });
+  const add=make('button','secondary','+ Tambah '+labelName(key));
+  add.type='button';
+  add.onclick=()=>{
+   getPath(path).push(templateFor(key));
+   renderEditor();
+   markDirty();
+  };
+  card.append(add);
+ } else if(value && typeof value==='object') {
+  card.append(title);
+  Object.entries(value).forEach(([childKey,childValue])=>{
+   renderNode(childValue,[...path,childKey],childKey,card,depth+1);
+  });
+ } else {
+  const label=make('label','',labelName(key));
+  const isLong=String(value??'').length>90 || ['description','vision'].includes(key);
+  const field=make(isLong?'textarea':'input');
+  field.value=value??'';
+  if(key==='month' && path[0]==='calendar') {
+   field.type='number';field.min='1';field.max='12';
+  } else if(key==='year') {
+   field.type='number';field.min='2020';field.max='2100';
+  } else if(key==='value' && path.includes('stats')) {
+   field.type='text';
+  } else if(!isLong) field.type='text';
+  field.oninput=()=>{
+   const next=(field.type==='number')?Number(field.value):field.value;
+   setPath(path,next);
+   if(current==='calendar')renderCalendarPreview();
+  };
+  card.append(label,field);
+
+  if(['image','photo'].includes(key)) {
+   const upload=make('input','upload');
+   upload.type='file';
+   upload.accept='image/jpeg,image/png,image/webp';
+   upload.onchange=async()=>{
+    const file=upload.files?.[0];
+    if(!file)return;
+    if(file.size>10*1024*1024){alert('Ukuran foto maksimal 10 MB.');return}
+    const ext=file.name.split('.').pop().toLowerCase();
+    const filePath=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+    setStatus('Mengunggah foto...');
+    const {error}=await sb.storage.from(BUCKET).upload(filePath,file,{upsert:false,contentType:file.type});
+    if(error){setStatus('Upload gagal: '+error.message,true);return}
+    const {data}=sb.storage.from(BUCKET).getPublicUrl(filePath);
+    field.value=data.publicUrl;
+    setPath(path,data.publicUrl);
+    setStatus('Foto berhasil diunggah. Jangan lupa simpan perubahan.');
+   };
+   const hint=make('div','small','Unggah JPG, PNG, atau WebP · Maksimal 10 MB');
+   card.append(upload,hint);
+  }
+ }
+ host.append(card);
+}
+
+function renderCalendarPreview() {
+ const box=$('calendarPreview');
+ box.innerHTML='';
+ const m=Math.max(1,Math.min(12,Number(content.calendar?.month)||12));
+ const y=Number(content.calendar?.year)||2026;
+ ['MIN','SEN','SEL','RAB','KAM','JUM','SAB'].forEach(n=>box.append(make('span','dayname',n)));
+ const first=new Date(y,m-1,1).getDay();
+ const days=new Date(y,m,0).getDate();
+ for(let i=0;i<first;i++)box.append(make('span','',''));
+ for(let d=1;d<=days;d++)box.append(make('span','',String(d)));
+ $('sectionDescription').textContent=`Kalender publik: ${m}/${y} · ${days} hari. Tanggal agenda tidak dipindahkan otomatis.`;
+}
+
+function renderEditor() {
+ $('editor').innerHTML='';
+ const value=content[current];
+ if(value===undefined) {
+  $('editor').textContent='Bagian ini belum tersedia dalam data website.';
+  return;
+ }
+ renderNode(value,[current],current,$('editor'));
+ $('calendarPreview').classList.toggle('hidden',current!=='calendar');
+ if(current==='calendar')renderCalendarPreview();
+}
+
+function selectSection(key) {
+ current=key;
+ $('dashboardView').classList.toggle('hidden',key!=='dashboard');
+ $('editorView').classList.toggle('hidden',key==='dashboard');
+ $('pageTitle').textContent=key==='dashboard'?'Dashboard':titles[key];
+ document.querySelectorAll('#nav button').forEach(btn=>{
+  btn.classList.toggle('active',btn.dataset.key===key);
+ });
+ if(key!=='dashboard') {
+  $('sectionDescription').textContent=descriptions[key]||'Kelola konten website.';
+  renderEditor();
+ }
+}
+
+function refreshStats() {
+ $('countBoard').textContent=(content.board||[]).length;
+ $('countDivisions').textContent=(content.divisions||[]).length;
+ $('countEvents').textContent=(content.events||[]).length;
+}
+
+async function enterApp() {
+ const {data:{user}}=await sb.auth.getUser();
+ if(!user)return;
+ const {data:admin,error:aerr}=await sb.from('admin_users')
+  .select('user_id').eq('user_id',user.id).maybeSingle();
+ if(aerr||!admin) {
+  await sb.auth.signOut();
+  $('loginStatus').textContent='Akun ini belum diberi hak admin.';
+  return;
+ }
+ const {data,error}=await sb.from('site_content')
+  .select('content').eq('id',CONTENT_ID).single();
+ if(error) {
+  $('loginStatus').textContent='Gagal membaca konten: '+error.message;
+  return;
+ }
+ content=data.content||{};
+ $('loginView').classList.add('hidden');
+ $('appView').classList.remove('hidden');
+ refreshStats();
+ selectSection('dashboard');
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ $('loginStatus').textContent='Memeriksa akun...';
+ const {error}=await sb.auth.signInWithPassword({
+  email:$('email').value.trim(),
+  password:$('password').value
+ });
+ if(error) {
+  $('loginStatus').textContent='Login gagal: '+error.message;
+  return;
+ }
+ await enterApp();
+});
+
+$('nav').querySelectorAll('button').forEach(button=>{
+ button.addEventListener('click',()=>{
+  selectSection(button.dataset.key);
+ });
+});
+
+$('saveBtn').addEventListener('click',async()=>{
+ $('saveBtn').disabled=true;
+ setStatus('Menyimpan perubahan...');
+ const {data:{user}}=await sb.auth.getUser();
+ const {error}=await sb.from('site_content')
+  .update({content:content,updated_by:user?.id})
+  .eq('id',CONTENT_ID);
+ $('saveBtn').disabled=false;
+ if(error) {
+  setStatus('Gagal menyimpan: '+error.message,true);
+  return;
+ }
+ dirty=false;
+ setStatus('Perubahan berhasil disimpan.');
+ refreshStats();
+});
+
+$('logoutBtn').addEventListener('click',async()=>{
+ if(dirty && !confirm('Ada perubahan yang belum disimpan. Tetap keluar?'))return;
+ await sb.auth.signOut();
+ location.reload();
+});
+
+sb.auth.getSession().then(async({data})=>{
+ if(data.session)await enterApp();
+});
+
+})();
+</script>
+</body>
+</html>
