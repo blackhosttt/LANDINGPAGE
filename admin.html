@@ -254,6 +254,7 @@ function make(tag, cls, text) {
 function renderNode(value,path,key,host,depth=0) {
  const card=make('div',depth===0?'field-card':'item');
  const title=make('h3', '', labelName(key));
+
  if(Array.isArray(value)) {
   card.append(title);
   value.forEach((item,index)=>{
@@ -273,6 +274,7 @@ function renderNode(value,path,key,host,depth=0) {
    renderNode(item,[...path,index],String(index+1),row,depth+1);
    card.append(row);
   });
+
   const add=make('button','secondary','+ Tambah '+labelName(key));
   add.type='button';
   add.onclick=()=>{
@@ -281,68 +283,103 @@ function renderNode(value,path,key,host,depth=0) {
    markDirty();
   };
   card.append(add);
+
  } else if(value && typeof value==='object') {
   card.append(title);
   Object.entries(value).forEach(([childKey,childValue])=>{
    renderNode(childValue,[...path,childKey],childKey,card,depth+1);
   });
+
  } else {
   const label=make('label','',labelName(key));
   const isLong=String(value??'').length>90 || ['description','vision'].includes(key);
   const field=make(isLong?'textarea':'input');
   field.value=value??'';
+
   if(key==='month' && path[0]==='calendar') {
-   field.type='number';field.min='1';field.max='12';
+   field.type='number';
+   field.min='1';
+   field.max='12';
   } else if(key==='year') {
-   field.type='number';field.min='2020';field.max='2100';
+   field.type='number';
+   field.min='2020';
+   field.max='2100';
   } else if(key==='value' && path.includes('stats')) {
    field.type='text';
-  } else if(!isLong) field.type='text';
+  } else if(!isLong) {
+   field.type='text';
+  }
+
   field.oninput=()=>{
    const next=(field.type==='number')?Number(field.value):field.value;
    setPath(path,next);
    if(current==='calendar')renderCalendarPreview();
   };
+
   card.append(label,field);
 
   if(['image','photo'].includes(key)) {
    const upload=make('input','upload');
    upload.type='file';
    upload.accept='image/jpeg,image/png,image/webp';
+
    upload.onchange=async()=>{
     const file=upload.files?.[0];
     if(!file)return;
-    if(file.size>10*1024*1024){alert('Ukuran foto maksimal 10 MB.');return}
+
+    if(file.size>10*1024*1024) {
+     alert('Ukuran foto maksimal 10 MB.');
+     return;
+    }
+
     const ext=file.name.split('.').pop().toLowerCase();
     const filePath=Date.now()+'-'+Math.random().toString(36).slice(2)+'.'+ext;
+
     setStatus('Mengunggah foto...');
-    const {error}=await sb.storage.from(BUCKET).upload(filePath,file,{upsert:false,contentType:file.type});
-    if(error){setStatus('Upload gagal: '+error.message,true);return}
+
+    const {error}=await sb.storage.from(BUCKET).upload(
+     filePath,file,
+     {upsert:false,contentType:file.type}
+    );
+
+    if(error) {
+     setStatus('Upload gagal: '+error.message,true);
+     return;
+    }
+
     const {data}=sb.storage.from(BUCKET).getPublicUrl(filePath);
     field.value=data.publicUrl;
     setPath(path,data.publicUrl);
     setStatus('Foto berhasil diunggah. Jangan lupa simpan perubahan.');
    };
+
    const hint=make('div','small','Unggah JPG, PNG, atau WebP · Maksimal 10 MB');
    card.append(upload,hint);
   }
  }
+
  host.append(card);
 }
 
 function renderCalendarPreview() {
  const box=$('calendarPreview');
  box.innerHTML='';
+
  const m=Math.max(1,Math.min(12,Number(content.calendar?.month)||12));
  const y=Number(content.calendar?.year)||2026;
- ['MIN','SEN','SEL','RAB','KAM','JUM','SAB'].forEach(n=>box.append(make('span','dayname',n)));
+
+ ['MIN','SEN','SEL','RAB','KAM','JUM','SAB'].forEach(n=>{
+  box.append(make('span','dayname',n));
+ });
+
  const first=new Date(y,m-1,1).getDay();
  const days=new Date(y,m,0).getDate();
+
  for(let i=0;i<first;i++)box.append(make('span','',''));
  for(let d=1;d<=days;d++)box.append(make('span','',String(d)));
+
  $('sectionDescription').textContent=`Kalender publik: ${m}/${y} · ${days} hari. Tanggal agenda tidak dipindahkan otomatis.`;
 }
-
 
 function renderEditor() {
  $('editor').innerHTML='';
@@ -351,8 +388,12 @@ function renderEditor() {
   $('sectionDescription').textContent =
    'Atur bulan, tahun, dan seluruh agenda kegiatan OSIS.';
 
-  renderNode(content.calendar || {month:12,year:2026},
-   ['calendar'],'calendar',$('editor'));
+  renderNode(
+   content.calendar || {month:12,year:2026},
+   ['calendar'],
+   'calendar',
+   $('editor')
+  );
 
   const heading = make('h3','','Daftar Event');
   heading.style.marginTop='20px';
@@ -375,19 +416,21 @@ function renderEditor() {
  }
 
  renderNode(value,[current],current,$('editor'));
-
  $('calendarPreview').classList.add('hidden');
 }
 
-
 function selectSection(key) {
  current=key;
+
  $('dashboardView').classList.toggle('hidden',key!=='dashboard');
  $('editorView').classList.toggle('hidden',key==='dashboard');
+
  $('pageTitle').textContent=key==='dashboard'?'Dashboard':titles[key];
+
  document.querySelectorAll('#nav button').forEach(btn=>{
   btn.classList.toggle('active',btn.dataset.key===key);
  });
+
  if(key!=='dashboard') {
   $('sectionDescription').textContent=descriptions[key]||'Kelola konten website.';
   renderEditor();
@@ -402,23 +445,35 @@ function refreshStats() {
 
 async function enterApp() {
  const {data:{user}}=await sb.auth.getUser();
+
  if(!user)return;
+
  const {data:admin,error:aerr}=await sb.from('admin_users')
-  .select('user_id').eq('user_id',user.id).maybeSingle();
+  .select('user_id')
+  .eq('user_id',user.id)
+  .maybeSingle();
+
  if(aerr||!admin) {
   await sb.auth.signOut();
   $('loginStatus').textContent='Akun ini belum diberi hak admin.';
   return;
  }
+
  const {data,error}=await sb.from('site_content')
-  .select('content').eq('id',CONTENT_ID).single();
+  .select('content')
+  .eq('id',CONTENT_ID)
+  .single();
+
  if(error) {
   $('loginStatus').textContent='Gagal membaca konten: '+error.message;
   return;
  }
+
  content=data.content||{};
+
  $('loginView').classList.add('hidden');
  $('appView').classList.remove('hidden');
+
  refreshStats();
  selectSection('dashboard');
 }
@@ -426,14 +481,17 @@ async function enterApp() {
 $('loginForm').addEventListener('submit',async e=>{
  e.preventDefault();
  $('loginStatus').textContent='Memeriksa akun...';
+
  const {error}=await sb.auth.signInWithPassword({
   email:$('email').value.trim(),
   password:$('password').value
  });
+
  if(error) {
   $('loginStatus').textContent='Login gagal: '+error.message;
   return;
  }
+
  await enterApp();
 });
 
@@ -443,21 +501,55 @@ $('nav').querySelectorAll('button').forEach(button=>{
  });
 });
 
-$('saveBtn').addEventListener('click',async()=>{
- $('saveBtn').disabled=true;
+/* FUNGSI SIMPAN YANG SUDAH DIPERBAIKI */
+$('saveBtn').addEventListener('click', async () => {
+ const btn = $('saveBtn');
+ btn.disabled = true;
  setStatus('Menyimpan perubahan...');
- const {data:{user}}=await sb.auth.getUser();
- const {error}=await sb.from('site_content')
-  .update({content:content,updated_by:user?.id})
-  .eq('id',CONTENT_ID);
- $('saveBtn').disabled=false;
- if(error) {
-  setStatus('Gagal menyimpan: '+error.message,true);
-  return;
+
+ try {
+  const { data: { user }, error: userError } = await sb.auth.getUser();
+
+  if (userError || !user) {
+   setStatus('Sesi login berakhir. Silakan login kembali.', true);
+   return;
+  }
+
+  const { data: savedRow, error } = await sb
+   .from('site_content')
+   .update({
+    content: content
+   })
+   .eq('id', CONTENT_ID)
+   .select('id, content')
+   .maybeSingle();
+
+  if (error) {
+   setStatus('Gagal menyimpan: ' + error.message, true);
+   return;
+  }
+
+  if (!savedRow) {
+   setStatus(
+    'Tidak ada data yang diperbarui. Periksa izin UPDATE Supabase (RLS) dan pastikan ID konten benar.',
+    true
+   );
+   return;
+  }
+
+  content = savedRow.content || {};
+  dirty = false;
+
+  refreshStats();
+  renderEditor();
+
+  setStatus('Berhasil disimpan dan dikonfirmasi oleh Supabase.');
+
+ } catch (err) {
+  setStatus('Terjadi kesalahan: ' + err.message, true);
+ } finally {
+  btn.disabled = false;
  }
- dirty=false;
- setStatus('Perubahan berhasil disimpan.');
- refreshStats();
 });
 
 $('logoutBtn').addEventListener('click',async()=>{
